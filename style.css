@@ -1,208 +1,103 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #0f172a;
-    color: #f8fafc;
-    line-height: 1.6;
-}
-
-/* Hero Section */
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 2rem;
-    background: linear-gradient(
-        135deg,
-        #0f172a,
-        #1e293b
-    );
-}
-
-.hero-content h1 {
-    font-size: 4rem;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-}
-
-.hero-content p {
-    font-size: 1.25rem;
-}
-
-.subtitle {
-    color: #94a3b8;
-    margin-top: 10px;
-}
-
-/* Buttons */
-
-.buttons {
-    margin-top: 2rem;
-}
-
-.buttons a {
-    display: inline-block;
-    text-decoration: none;
-    color: white;
-    border: 2px solid #3b82f6;
-    padding: 12px 24px;
-    margin: 0 8px;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.buttons a:hover {
-    background: #3b82f6;
-}
-
-/* About Section */
-
-.about {
-    max-width: 1100px;
-    margin: auto;
-    padding: 80px 25px;
-}
-
-.about h2 {
-    margin-bottom: 20px;
-    color: #60a5fa;
-    text-align: center;
-}
-
-.about p {
-    font-size: 1.05rem;
-    text-align: center;
-}
-
-/* Projects Section */
-
-.projects {
-    padding: 80px 25px;
-}
-
-.projects h2 {
-    text-align: center;
-    margin-bottom: 50px;
-    color: #60a5fa;
-}
-
-/* Responsive Project Grid */
+/* PROJECT GRID */
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 30px;
-    max-width: 1600px;
-    margin: auto;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-/* Project Cards */
+/* PROJECT CARDS */
 
 .card {
-    width: 100%;
     background: #1e293b;
     border: 1px solid #334155;
     border-radius: 18px;
     overflow: hidden;
     transition: all 0.3s ease;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .card:hover {
     transform: translateY(-8px);
     border-color: #60a5fa;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
 }
 
-/* Images */
+/* IMAGE CONTAINER */
 
-.card img {
+.card-image {
     width: 100%;
-    height: 300px;
-    object-fit: contain;
+    height: 260px;
     background: #111827;
-    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
-/* Card Content */
+/* IMAGE */
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+/* CARD CONTENT */
 
 .card-content {
-    padding: 25px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .card-content h3 {
     color: #60a5fa;
     margin-bottom: 12px;
+    font-size: 1.25rem;
 }
 
 .card-content p {
     color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
-/* Footer */
-
-footer {
-    text-align: center;
-    padding: 50px;
-    color: #94a3b8;
-}
-
-/* Tablet */
+/* TABLET */
 
 @media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 2.5rem;
-    }
-
-    .hero-content p {
-        font-size: 1rem;
-    }
-
     .project-grid {
         grid-template-columns: 1fr;
     }
 
-    .buttons a {
-        display: block;
-        width: 200px;
-        margin: 10px auto;
-    }
-
-    .card img {
-        height: 250px;
-    }
-}
-
-/* Mobile Phones */
-
-@media (max-width: 480px) {
-    .hero-content h1 {
-        font-size: 2rem;
-    }
-
-    .projects,
-    .about {
-        padding: 60px 15px;
-    }
-
-    .card img {
+    .card-image {
         height: 220px;
     }
 
     .card-content {
         padding: 20px;
+    }
+}
+
+/* PHONE */
+
+@media (max-width: 480px) {
+    .card-image {
+        height: 180px;
+    }
+
+    .card-content h3 {
+        font-size: 1.1rem;
+    }
+
+    .card-content p {
+        font-size: 0.9rem;
     }
 }
